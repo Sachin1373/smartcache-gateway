@@ -1,4 +1,4 @@
-module github.com/sachin/smartcache-gateway
+module github.com/Sachin1373/smartcache-gateway
 
 go 1.23.0
 
