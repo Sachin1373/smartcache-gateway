@@ -1,9 +1,14 @@
 package main
 
 import (
+	"fmt"
 	"log"
 	"net/http"
 	"time"
+
+	gateway "github.com/Sachin1373/smartcache-gateway"
+	"github.com/Sachin1373/smartcache-gateway/internal/cache"
+	"github.com/Sachin1373/smartcache-gateway/internal/proxy"
 )
 
 func healthHandler(w http.ResponseWriter, r *http.Request) {
@@ -15,7 +20,12 @@ func healthHandler(w http.ResponseWriter, r *http.Request) {
 func main() {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/health", healthHandler)
+	cache := cache.NewCache("localhost:6379")
+	proxy := proxy.NewProxy("http://localhost:5000")
 
+	gateway := gateway.NewGateway(cache, proxy)
+	fmt.Println("Hello")
+	mux.HandleFunc("/", gateway.Handle)
 	s := &http.Server{
 		Addr:         ":8080",
 		Handler:      mux,
